@@ -17,9 +17,11 @@ Aruba AP → WebSocket → Home Assistant Bluetooth → device integrations
 
 The listener uses plain `ws://`. Keep it on a trusted network and restrict access to the APs. Generated setup commands target Aruba Instant; controller-managed deployments may need configuration adjustments.
 
-## Install with HACS
+## Install with Home Assistant Marketplace / HACS
 
-Add this project as a **custom repository** in [HACS](https://www.hacs.xyz/docs/faq/custom_repositories/):
+[![Open repository in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=robertoamd90&repository=aruba-ble-proxy&category=integration)
+
+Until the repository is listed in the default catalog, add it as a **custom repository** in Marketplace or HACS. On HACS, follow these steps:
 
 1. Open HACS, then the three-dot menu → **Custom repositories**.
 2. Enter `https://github.com/robertoamd90/aruba-ble-proxy` and select **Integration**.
@@ -32,6 +34,12 @@ Custom repository installation does not require inclusion in the HACS default ca
 Already installed manually? Back up your integration directory, add this repository to HACS, and download the release. Keep your existing Home Assistant integration entries and restart; you do not need to delete or recreate them. Downloads may overwrite local changes inside the integration directory.
 
 For installation without HACS, see [manual installation](docs/INSTALL_MANUAL.md). No standalone receiver, development environment or protobuf compilation is required for normal Home Assistant use.
+
+## Stable and pre-release versions
+
+Stable releases are recommended for everyday use. Experimental builds are published as GitHub pre-releases (for example, `1.4.0-beta.1`) in the [same repository](https://github.com/robertoamd90/aruba-ble-proxy/releases). To test one, enable pre-releases or select the desired pre-release version in the repository's Marketplace/HACS version selector. Restart Home Assistant after changing versions.
+
+Back up Home Assistant before testing a pre-release. To return to stable, disable pre-releases and select the latest compatible stable version; restoring a backup may be necessary if a pre-release changed stored data. Report issues with the integration version, Home Assistant version, Aruba AP model and firmware.
 
 ## Configure Aruba
 
