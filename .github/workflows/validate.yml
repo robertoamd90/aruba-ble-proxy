@@ -1,11 +1,12 @@
-name: HACS validation
+name: Marketplace validation
 
 on:
   push:
   pull_request:
   workflow_dispatch:
 
-permissions: {}
+permissions:
+  contents: read
 
 jobs:
   hacs:
@@ -15,3 +16,11 @@ jobs:
         uses: hacs/action@main
         with:
           category: integration
+
+  hassfest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+      - name: Validate integration
+        uses: home-assistant/actions/hassfest@master
