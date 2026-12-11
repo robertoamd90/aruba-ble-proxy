@@ -2,9 +2,7 @@ from __future__ import annotations
 
 import hmac
 import logging
-import sys
 from dataclasses import dataclass
-from pathlib import Path
 from typing import Any
 
 from .ble_parser import parse_advertisement_data
@@ -19,12 +17,9 @@ from .models import (
     MacAddrType,
     Reporter,
 )
+from .proto_generated import aruba_iot_nb_pb2
 
 LOGGER = logging.getLogger(__name__)
-
-
-class ArubaProtoImportError(RuntimeError):
-    pass
 
 
 @dataclass
@@ -108,20 +103,6 @@ class _ArubaPb2:
 
 
 def _load_aruba_pb2() -> _ArubaPb2:
-    generated_proto_dir = Path(__file__).resolve().parent / "proto_generated"
-    generated_proto_path = str(generated_proto_dir)
-    if generated_proto_path not in sys.path:
-        sys.path.insert(0, generated_proto_path)
-
-    try:
-        import aruba_iot_nb_pb2
-    except ImportError as exc:
-        raise ArubaProtoImportError(
-            "Aruba protobuf modules are missing. Generate aruba_iot_*_pb2.py "
-            "from Aruba's proto_files/source directory into "
-            "custom_components/aruba_ble_proxy/aruba_iot_ble/proto_generated."
-        ) from exc
-
     return _ArubaPb2(telemetry_cls=aruba_iot_nb_pb2.Telemetry)
 
 

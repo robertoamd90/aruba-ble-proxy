@@ -29,6 +29,11 @@ def _cached_uuid_list() -> list[str]:
 
 from homeassistant import config_entries
 from homeassistant.core import callback
+from homeassistant.helpers.selector import (
+    TextSelector,
+    TextSelectorConfig,
+    TextSelectorType,
+)
 
 from .const import (
     CONF_ACCESS_TOKEN,
@@ -183,7 +188,7 @@ def _listener_data_schema(defaults: dict[str, Any]) -> vol.Schema:
             vol.Optional(
                 CONF_ACCESS_TOKEN,
                 default=defaults[CONF_ACCESS_TOKEN],
-            ): str,
+            ): TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD)),
             vol.Required(
                 CONF_TRANSPORT_PREFIX,
                 default=defaults[CONF_TRANSPORT_PREFIX],

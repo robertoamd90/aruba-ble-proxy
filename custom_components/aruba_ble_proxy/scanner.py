@@ -5,6 +5,7 @@ import inspect
 import logging
 from typing import Any
 
+from .active_client import create_aruba_bleak_client
 from .ha_payload import BluetoothPayload
 
 _LOGGER = logging.getLogger(__name__)
@@ -26,8 +27,6 @@ class ArubaBleRemoteScanner:
         scanner_ref = None
         if connectable and runtime is not None:
             try:
-                from .active_client import create_aruba_bleak_client
-
                 def can_connect() -> bool:
                     slots = _connection_slots(runtime, source)
                     active_devices = (

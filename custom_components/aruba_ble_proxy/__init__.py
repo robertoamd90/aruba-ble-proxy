@@ -7,6 +7,7 @@ from .active import (
     ACTION_BLE_DISCONNECT,
     ArubaBleActionRequest,
 )
+from .runtime import ArubaBleProxyRuntime
 from .aruba_cli import (
     chunked,
     default_uuid_seed_path,
@@ -52,8 +53,6 @@ PLATFORMS: list[str] = []
 async def async_setup_entry(hass, entry) -> bool:
     if entry.data.get(CONF_ENTRY_TYPE) == ENTRY_TYPE_AP_SOURCE:
         return True
-
-    from .runtime import ArubaBleProxyRuntime
 
     runtime = ArubaBleProxyRuntime(
         hass=hass,

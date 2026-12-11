@@ -22,7 +22,7 @@ _runtime_version.ValidateProtobufRuntimeVersion(
 _sym_db = _symbol_database.Default()
 
 
-import aruba_iot_types_pb2 as aruba__iot__types__pb2
+from . import aruba_iot_types_pb2 as aruba__iot__types__pb2
 
 
 DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x18\x61ruba-iot-zb-types.proto\x12\x0f\x61ruba_telemetry\x1a\x15\x61ruba-iot-types.proto\"A\n\x05ZbEPC\x12\x10\n\x08\x65ndpoint\x18\x01 \x01(\r\x12\x12\n\nprofile_id\x18\x02 \x01(\r\x12\x12\n\ncluster_id\x18\x03 \x01(\r\"N\n\x06ZbE2PC\x12+\n\x0b\x64\x65stination\x18\x01 \x01(\x0b\x32\x16.aruba_telemetry.ZbEPC\x12\x17\n\x0fsource_endpoint\x18\x02 \x01(\r*%\n\x08ZbResult\x12\r\n\tSUCCEEDED\x10\x00\x12\n\n\x06\x46\x41ILED\x10\x01*\x13\n\tZbAckCode\x12\x06\n\x02OK\x10\x00')
