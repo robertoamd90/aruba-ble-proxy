@@ -12,14 +12,13 @@ from custom_components.aruba_ble_proxy.active_client import (
     _raise_for_failed_action,
     aruba_properties_to_bleak,
 )
-from custom_components.aruba_ble_proxy.aruba_proto import ArubaTelemetryDecoder, _load_aruba_pb2
+from custom_components.aruba_ble_proxy.aruba_proto import ArubaTelemetryDecoder
 from custom_components.aruba_ble_proxy.models import ArubaActionStatus, ArubaDeviceStatus
 
 
 def test_encode_action_message_targets_single_ap():
-    _load_aruba_pb2()
-    import aruba_iot_sb_pb2
-    import aruba_iot_types_pb2
+    from custom_components.aruba_ble_proxy.aruba_iot_ble.proto_generated import aruba_iot_sb_pb2
+    from custom_components.aruba_ble_proxy.aruba_iot_ble.proto_generated import aruba_iot_types_pb2
 
     payload = encode_action_message(
         access_token="secret",
@@ -49,9 +48,8 @@ def test_encode_action_message_targets_single_ap():
 
 
 def test_encode_gatt_read_accepts_short_uuid():
-    _load_aruba_pb2()
-    import aruba_iot_sb_pb2
-    import aruba_iot_types_pb2
+    from custom_components.aruba_ble_proxy.aruba_iot_ble.proto_generated import aruba_iot_sb_pb2
+    from custom_components.aruba_ble_proxy.aruba_iot_ble.proto_generated import aruba_iot_types_pb2
 
     payload = encode_action_message(
         access_token=None,
@@ -90,9 +88,8 @@ def test_uuid_to_bytes_compresses_bluetooth_base_uuid_only():
 
 
 def test_encode_gatt_notification_carries_enable_value():
-    _load_aruba_pb2()
-    import aruba_iot_sb_pb2
-    import aruba_iot_types_pb2
+    from custom_components.aruba_ble_proxy.aruba_iot_ble.proto_generated import aruba_iot_sb_pb2
+    from custom_components.aruba_ble_proxy.aruba_iot_ble.proto_generated import aruba_iot_types_pb2
 
     payload = encode_action_message(
         access_token=None,
@@ -117,11 +114,10 @@ def test_encode_gatt_notification_carries_enable_value():
 
 
 def test_decoder_reads_action_results_and_characteristics():
-    _load_aruba_pb2()
-    import aruba_iot_nb_pb2
-    import aruba_iot_nb_action_results_pb2
-    import aruba_iot_nb_characteristic_pb2
-    import aruba_iot_types_pb2
+    from custom_components.aruba_ble_proxy.aruba_iot_ble.proto_generated import aruba_iot_nb_pb2
+    from custom_components.aruba_ble_proxy.aruba_iot_ble.proto_generated import aruba_iot_nb_action_results_pb2
+    from custom_components.aruba_ble_proxy.aruba_iot_ble.proto_generated import aruba_iot_nb_characteristic_pb2
+    from custom_components.aruba_ble_proxy.aruba_iot_ble.proto_generated import aruba_iot_types_pb2
 
     telemetry = aruba_iot_nb_pb2.Telemetry()
     telemetry.meta.version = 1
@@ -159,10 +155,9 @@ def test_decoder_reads_action_results_and_characteristics():
 
 
 def test_decoder_reads_active_status_update():
-    _load_aruba_pb2()
-    import aruba_iot_nb_pb2
-    import aruba_iot_nb_status_pb2
-    import aruba_iot_types_pb2
+    from custom_components.aruba_ble_proxy.aruba_iot_ble.proto_generated import aruba_iot_nb_pb2
+    from custom_components.aruba_ble_proxy.aruba_iot_ble.proto_generated import aruba_iot_nb_status_pb2
+    from custom_components.aruba_ble_proxy.aruba_iot_ble.proto_generated import aruba_iot_types_pb2
 
     telemetry = aruba_iot_nb_pb2.Telemetry()
     telemetry.meta.version = 1

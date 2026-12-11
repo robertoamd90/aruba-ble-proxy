@@ -32,7 +32,14 @@ from .const import (
     ENTRY_TYPE_AP_SOURCE,
 )
 from .ha_payload import BluetoothPayload, event_to_bluetooth_payload
-from .models import ArubaActionResult, ArubaBleEvent, ArubaCharacteristic, ArubaStatusUpdate
+from .models import (
+    ArubaActionResult,
+    ArubaBleEvent,
+    ArubaCharacteristic,
+    ArubaStatusUpdate,
+    Reporter,
+)
+from .scanner import ArubaBleRemoteScanner
 from .server import ArubaBleReceiver
 
 _LOGGER = logging.getLogger(__name__)
@@ -1005,8 +1012,6 @@ class ArubaBleProxyRuntime:
         return self._device_mtu.get(_device_key(source, device_mac))
 
     def _synthetic_reporter_for_source(self, source: str):
-        from .models import Reporter
-
         return Reporter(
             name=None,
             mac=source,
@@ -2169,8 +2174,6 @@ class ArubaBleProxyRuntime:
         source_model: str = DEFAULT_AP_MODEL,
         source_config_entry_id: str | None = None,
     ) -> Any:
-        from .scanner import ArubaBleRemoteScanner
-
         if self._register_scanner is None:
             raise RuntimeError("Bluetooth scanner registration is not available")
 

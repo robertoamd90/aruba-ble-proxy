@@ -27,6 +27,13 @@ def _install_config_flow_stubs():
     core = types.ModuleType("homeassistant.core")
     core.callback = lambda func: func
 
+    selector = types.ModuleType("homeassistant.helpers.selector")
+    selector.TextSelector = lambda config: str
+    selector.TextSelectorConfig = lambda **kwargs: kwargs
+    selector.TextSelectorType = types.SimpleNamespace(PASSWORD="password")
+    helpers = types.ModuleType("homeassistant.helpers")
+    helpers.selector = selector
+
     homeassistant = types.ModuleType("homeassistant")
     homeassistant.config_entries = config_entries
     homeassistant.core = core
@@ -35,6 +42,8 @@ def _install_config_flow_stubs():
     sys.modules.setdefault("homeassistant", homeassistant)
     sys.modules.setdefault("homeassistant.config_entries", config_entries)
     sys.modules.setdefault("homeassistant.core", core)
+    sys.modules.setdefault("homeassistant.helpers", helpers)
+    sys.modules.setdefault("homeassistant.helpers.selector", selector)
 
 
 _install_config_flow_stubs()

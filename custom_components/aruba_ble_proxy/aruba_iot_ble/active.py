@@ -1,10 +1,10 @@
 from __future__ import annotations
 
-import sys
 import uuid
 from dataclasses import dataclass
-from pathlib import Path
 from typing import Any
+
+from .proto_generated import aruba_iot_sb_pb2, aruba_iot_types_pb2
 
 
 ACTION_BLE_CONNECT = "bleConnect"
@@ -58,17 +58,16 @@ def encode_action_message(
     ap_mac: str,
     actions: list[ArubaBleActionRequest],
 ) -> bytes:
-    pb = _load_sb_pb2()
-    message = pb["sb"].IotSbMessage()
+    message = aruba_iot_sb_pb2.IotSbMessage()
     message.meta.version = 1
-    message.meta.sbTopic = pb["types"].actions
+    message.meta.sbTopic = aruba_iot_types_pb2.actions
     if access_token:
         message.meta.access_token = access_token
     message.receiver.all = False
     message.receiver.apMac = mac_to_bytes(ap_mac)
 
     for request in actions:
-        _append_action(message.actions.add(), request, pb["types"])
+        _append_action(message.actions.add(), request, aruba_iot_types_pb2)
 
     return message.SerializeToString()
 
@@ -118,14 +117,3 @@ def _append_action(action: Any, request: ArubaBleActionRequest, types_pb2: Any) 
     if request.apb_mac:
         action.apbMac = mac_to_bytes(request.apb_mac)
 
-
-def _load_sb_pb2() -> dict[str, Any]:
-    generated_proto_dir = Path(__file__).resolve().parent / "proto_generated"
-    generated_proto_path = str(generated_proto_dir)
-    if generated_proto_path not in sys.path:
-        sys.path.insert(0, generated_proto_path)
-
-    import aruba_iot_sb_pb2
-    import aruba_iot_types_pb2
-
-    return {"sb": aruba_iot_sb_pb2, "types": aruba_iot_types_pb2}

@@ -22,7 +22,7 @@ _runtime_version.ValidateProtobufRuntimeVersion(
 _sym_db = _symbol_database.Default()
 
 
-import aruba_iot_types_pb2 as aruba__iot__types__pb2
+from . import aruba_iot_types_pb2 as aruba__iot__types__pb2
 
 
 DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x1c\x61ruba-iot-nb-wifi-data.proto\x12\x0f\x61ruba_telemetry\x1a\x15\x61ruba-iot-types.proto\"r\n\x08WiFiData\x12\x0b\n\x03mac\x18\x01 \x01(\x0c\x12\x35\n\x0b\x64\x65viceClass\x18\x02 \x03(\x0e\x32 .aruba_telemetry.deviceClassEnum\x12\x0c\n\x04rssi\x18\x03 \x01(\x11\x12\x14\n\x0crtls_payload\x18\x04 \x01(\x0c')

@@ -31,4 +31,14 @@ fi
   --pyi_out="$out_dir" \
   "$proto_dir"/aruba-iot-*
 
+# protoc emits top-level imports; make them package-relative so the modules are
+# not added to sys.path as top-level packages inside Home Assistant.
+python3 - "$out_dir" <<'PY'
+import pathlib, re, sys
+for path in pathlib.Path(sys.argv[1]).glob("aruba_iot_*_pb2.py*"):
+    text = path.read_text()
+    text = re.sub(r"^import (aruba_iot_\w+_pb2)", r"from . import \1", text, flags=re.M)
+    path.write_text(text)
+PY
+
 echo "Generated Aruba protobuf modules in $out_dir"

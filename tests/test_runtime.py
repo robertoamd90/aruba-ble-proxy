@@ -347,7 +347,7 @@ def test_runtime_rolls_back_partial_scanner_registration(monkeypatch):
             raise RuntimeError("setup failed")
 
     monkeypatch.setattr(
-        "custom_components.aruba_ble_proxy.scanner.ArubaBleRemoteScanner",
+        "custom_components.aruba_ble_proxy.runtime.ArubaBleRemoteScanner",
         RemoteScanner,
     )
     runtime._register_scanner = lambda *args, **kwargs: (

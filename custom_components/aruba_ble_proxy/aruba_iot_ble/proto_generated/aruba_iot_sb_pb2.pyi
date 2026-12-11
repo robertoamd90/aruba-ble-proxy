@@ -1,9 +1,9 @@
-import aruba_iot_types_pb2 as _aruba_iot_types_pb2
-import aruba_iot_sb_action_pb2 as _aruba_iot_sb_action_pb2
-import aruba_iot_sb_config_pb2 as _aruba_iot_sb_config_pb2
-import aruba_iot_sb_status_pb2 as _aruba_iot_sb_status_pb2
-import aruba_iot_sb_zb_pb2 as _aruba_iot_sb_zb_pb2
-import aruba_iot_sb_serial_data_pb2 as _aruba_iot_sb_serial_data_pb2
+from . import aruba_iot_types_pb2 as _aruba_iot_types_pb2
+from . import aruba_iot_sb_action_pb2 as _aruba_iot_sb_action_pb2
+from . import aruba_iot_sb_config_pb2 as _aruba_iot_sb_config_pb2
+from . import aruba_iot_sb_status_pb2 as _aruba_iot_sb_status_pb2
+from . import aruba_iot_sb_zb_pb2 as _aruba_iot_sb_zb_pb2
+from . import aruba_iot_sb_serial_data_pb2 as _aruba_iot_sb_serial_data_pb2
 from google.protobuf.internal import containers as _containers
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message

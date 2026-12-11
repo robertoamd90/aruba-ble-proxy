@@ -1,14 +1,14 @@
-import aruba_iot_types_pb2 as _aruba_iot_types_pb2
-import aruba_iot_nb_telemetry_pb2 as _aruba_iot_nb_telemetry_pb2
-import aruba_iot_nb_action_results_pb2 as _aruba_iot_nb_action_results_pb2
-import aruba_iot_nb_characteristic_pb2 as _aruba_iot_nb_characteristic_pb2
-import aruba_iot_nb_ble_data_pb2 as _aruba_iot_nb_ble_data_pb2
-import aruba_iot_nb_wifi_data_pb2 as _aruba_iot_nb_wifi_data_pb2
-import aruba_iot_nb_device_count_pb2 as _aruba_iot_nb_device_count_pb2
-import aruba_iot_nb_status_pb2 as _aruba_iot_nb_status_pb2
-import aruba_iot_nb_zb_pb2 as _aruba_iot_nb_zb_pb2
-import aruba_iot_nb_serial_data_pb2 as _aruba_iot_nb_serial_data_pb2
-import aruba_iot_nb_ap_health_update_pb2 as _aruba_iot_nb_ap_health_update_pb2
+from . import aruba_iot_types_pb2 as _aruba_iot_types_pb2
+from . import aruba_iot_nb_telemetry_pb2 as _aruba_iot_nb_telemetry_pb2
+from . import aruba_iot_nb_action_results_pb2 as _aruba_iot_nb_action_results_pb2
+from . import aruba_iot_nb_characteristic_pb2 as _aruba_iot_nb_characteristic_pb2
+from . import aruba_iot_nb_ble_data_pb2 as _aruba_iot_nb_ble_data_pb2
+from . import aruba_iot_nb_wifi_data_pb2 as _aruba_iot_nb_wifi_data_pb2
+from . import aruba_iot_nb_device_count_pb2 as _aruba_iot_nb_device_count_pb2
+from . import aruba_iot_nb_status_pb2 as _aruba_iot_nb_status_pb2
+from . import aruba_iot_nb_zb_pb2 as _aruba_iot_nb_zb_pb2
+from . import aruba_iot_nb_serial_data_pb2 as _aruba_iot_nb_serial_data_pb2
+from . import aruba_iot_nb_ap_health_update_pb2 as _aruba_iot_nb_ap_health_update_pb2
 from google.protobuf.internal import containers as _containers
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
