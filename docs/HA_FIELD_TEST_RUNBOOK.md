@@ -37,7 +37,7 @@ active BLE is being tested.
 
 ## Install Candidate
 
-Install through the [HACS instructions](../README.md#install-with-hacs), or use
+Install through the [Marketplace or HACS](../README.md#installation), or use
 the manual install target:
 
 ```text
