@@ -17,23 +17,39 @@ Aruba AP → WebSocket → Home Assistant Bluetooth → device integrations
 
 The listener uses plain `ws://`. Keep it on a trusted network and restrict access to the APs. Generated setup commands target Aruba Instant; controller-managed deployments may need configuration adjustments.
 
-## Install with Home Assistant Marketplace / HACS
+<!-- ha-marketplace:exclude-start -->
+## Installation
 
-[![Open repository in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=robertoamd90&repository=aruba-ble-proxy&category=integration)
+[![Open the repository in the Home Assistant Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=robertoamd90&repository=aruba-ble-proxy&category=integration)
 
-Until the repository is listed in the default catalog, add it as a **custom repository** in Marketplace or HACS. On HACS, follow these steps:
+Aruba BLE Proxy is in the default catalog of the Home Assistant Marketplace, so you do not need to add a custom repository.
 
-1. Open HACS, then the three-dot menu → **Custom repositories**.
-2. Enter `https://github.com/robertoamd90/aruba-ble-proxy` and select **Integration**.
-3. Add the repository, find **Aruba BLE Proxy**, and download the latest stable release.
-4. Restart Home Assistant.
-5. Open **Settings → Devices & services → Add integration → Aruba BLE Proxy**.
+### Home Assistant 2026.11 and newer
 
-Custom repository installation does not require inclusion in the HACS default catalog. HACS manages installation and updates; you still configure the Aruba APs below.
+1. Use the link above, or open **Settings → Marketplace** and search for **Aruba BLE Proxy**.
+2. Install the latest stable release.
+3. Restart Home Assistant if prompted.
+4. If the setup page does not open by itself, go to **Settings → Devices & services → Add integration → Aruba BLE Proxy**.
 
-Already installed manually? Back up your integration directory, add this repository to HACS, and download the release. Keep your existing Home Assistant integration entries and restart; you do not need to delete or recreate them. Downloads may overwrite local changes inside the integration directory.
+### Older versions, with HACS
 
-For installation without HACS, see [manual installation](docs/INSTALL_MANUAL.md). No standalone receiver, development environment or protobuf compilation is required for normal Home Assistant use.
+1. Use the link above, or search for **Aruba BLE Proxy** in HACS.
+2. Download the latest stable release.
+3. Restart Home Assistant.
+4. Open **Settings → Devices & services → Add integration → Aruba BLE Proxy**.
+
+<!-- ha-marketplace:exclude-end -->
+
+The Marketplace or HACS manages installation and updates; you still configure the Aruba APs below.
+
+<!-- ha-marketplace:exclude-start -->
+### Manual installation
+
+Already installed manually? Back up your integration directory, then install the release from the Marketplace or HACS. Keep your existing Home Assistant integration entries and restart; you do not need to delete or recreate them. Downloads may overwrite local changes inside the integration directory.
+
+To install without the Marketplace or HACS, see [manual installation](docs/INSTALL_MANUAL.md). No standalone receiver, development environment or protobuf compilation is required for normal Home Assistant use.
+
+<!-- ha-marketplace:exclude-end -->
 
 ## Stable and pre-release versions
 

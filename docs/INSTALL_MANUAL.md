@@ -1,7 +1,7 @@
 # Manual Home Assistant Install
 
-Use this method if you prefer to install without HACS. For HACS custom repository
-installation, follow the [README](../README.md#install-with-hacs).
+Use this method if you prefer to install without the Home Assistant Marketplace
+or HACS. For those, follow the [README](../README.md#installation).
 Download the source archive of the desired [stable release](https://github.com/robertoamd90/aruba-ble-proxy/releases)
 and extract it first.
 
