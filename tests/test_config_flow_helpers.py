@@ -1,5 +1,7 @@
 import importlib
 import asyncio
+import re
+from pathlib import Path
 import sys
 import types
 
@@ -220,6 +222,22 @@ def test_cli_placeholders_use_executor_when_available(monkeypatch):
     assert placeholders["filter_count"] == "21"
     assert placeholders["cli_config"] == "configure terminal"
     assert placeholders["cleanup_cli_config"] == "cleanup"
+    assert placeholders["filters_url"] == config_flow.FILTERS_DOCS_URL
+
+
+@pytest.mark.parametrize("language", ["en", "it"])
+def test_cli_step_descriptions_use_available_placeholders(language):
+    path = Path(config_flow.__file__).parent / "translations" / f"{language}.json"
+    text = path.read_text(encoding="utf-8")
+    data = config_flow._data_with_defaults({CONF_PUBLIC_HOST: "ha.local"})
+    placeholders = config_flow._build_cli_placeholders(data)
+
+    descriptions = [line for line in text.splitlines() if "{cli_config}" in line]
+    assert len(descriptions) == 2
+    for description in descriptions:
+        used = set(re.findall(r"\{(\w+)\}", description))
+        assert "filters_url" in used
+        assert used <= placeholders.keys()
 
 
 def test_bind_probe_closes_temporary_server(monkeypatch):

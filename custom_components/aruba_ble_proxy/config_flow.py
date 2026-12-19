@@ -18,6 +18,9 @@ from .aruba_cli import (
 
 _uuid_cache: list[str] | None = None
 MAX_ACTIVE_CONNECTION_SLOTS = 32
+FILTERS_DOCS_URL = (
+    "https://github.com/robertoamd90/aruba-ble-proxy#add-filters-for-your-devices"
+)
 _CLI_NAME_RE = re.compile(r"^[A-Za-z0-9_.-]{1,64}$")
 
 
@@ -284,6 +287,7 @@ def _build_cli_placeholders(data: dict[str, Any]) -> dict[str, str]:
         "filter_count": str(_cli_filter_count()),
         "cli_config": _generate_cli(data),
         "cleanup_cli_config": _generate_cleanup_cli(data),
+        "filters_url": FILTERS_DOCS_URL,
     }
 
 
