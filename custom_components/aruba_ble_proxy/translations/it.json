@@ -33,7 +33,7 @@
       },
       "cli": {
         "title": "Copia configurazione CLI Aruba",
-        "description": "Endpoint: `{endpoint_url}`\n\nQuesto blocco crea {profile_count} BLE Data transport profile per {filter_count} service UUID filter. Copialo nella CLI Aruba Instant, fai commit, poi conferma questo step.\n\nDopo aver applicato la configurazione Aruba, gli AP Aruba dovrebbero comparire come sorgenti Bluetooth e gli advertisement BLE dovrebbero comparire nella sezione Bluetooth di Home Assistant.\n\n```text\n{cli_config}\n```\n\nPer rimuovere in seguito i profili Aruba generati, usa:\n\n```text\n{cleanup_cli_config}\n```"
+        "description": "Endpoint: `{endpoint_url}`\n\nQuesto blocco crea {profile_count} BLE Data transport profile per {filter_count} service UUID filter. Copialo nella CLI Aruba Instant, fai commit, poi conferma questo step.\n\nDopo aver applicato la configurazione Aruba, gli AP Aruba dovrebbero comparire come sorgenti Bluetooth e gli advertisement BLE dovrebbero comparire nella sezione Bluetooth di Home Assistant.\n\nQuesti filtri sono una base di partenza: gli AP inoltrano solo i dispositivi BLE che corrispondono a un filtro. Se manca un dispositivo, ad esempio un telefono o un altro iBeacon, [aggiungi un filtro sull'AP]({filters_url}).\n\n```text\n{cli_config}\n```\n\nPer rimuovere in seguito i profili Aruba generati, usa:\n\n```text\n{cleanup_cli_config}\n```"
       }
     },
     "abort": {
@@ -67,7 +67,7 @@
       },
       "cli": {
         "title": "Configurazione CLI Aruba",
-        "description": "Endpoint: `{endpoint_url}`\n\nQuesto blocco crea {profile_count} BLE Data transport profile per {filter_count} service UUID filter. Copialo nella CLI Aruba Instant e fai commit.\n\n```text\n{cli_config}\n```\n\nCleanup:\n\n```text\n{cleanup_cli_config}\n```"
+        "description": "Endpoint: `{endpoint_url}`\n\nQuesto blocco crea {profile_count} BLE Data transport profile per {filter_count} service UUID filter. Copialo nella CLI Aruba Instant e fai commit.\n\nQuesti filtri sono una base di partenza: gli AP inoltrano solo i dispositivi BLE che corrispondono a un filtro. Se manca un dispositivo, ad esempio un telefono o un altro iBeacon, [aggiungi un filtro sull'AP]({filters_url}).\n\n```text\n{cli_config}\n```\n\nCleanup:\n\n```text\n{cleanup_cli_config}\n```"
       }
     }
   },

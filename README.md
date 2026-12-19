@@ -66,6 +66,32 @@ Back up Home Assistant before testing a pre-release. To return to stable, disabl
 
 The integration generates a BLE scanning radio profile and transport profiles with service UUID filters, split into groups of at most 10 UUIDs. Setup/options also provide cleanup commands. Review generated commands before applying them to a deployment with existing IoT profiles.
 
+### Add filters for your devices
+
+**The generated profiles are a starting point, not a complete list.** An Aruba AP forwards only the BLE advertisements that match a filter in one of its transport profiles. Filtering happens on the AP, so Home Assistant never receives anything else. The generated `ha-ble-01`, `ha-ble-02`, ... profiles cover common service UUIDs; if you use other devices, extend them with your own filters.
+
+1. Find out what the device advertises, for example with a BLE scanner app on your phone: a 16-bit service UUID or a manufacturer (company) ID.
+2. On the AP, create a **separate** transport profile with a matching filter, such as `serviceUUIDFilter` (at most 10 values per profile) or `companyIdentifierFilter`. Use the same endpoint URL and token as the generated profiles.
+
+Use your own profile name rather than editing the generated profiles: applying the generated configuration again overwrites their filters. The generated cleanup commands do not remove profiles you add.
+
+For example, phones using the Home Assistant Companion app's BLE transmitter, and other iBeacons, do not match the generated filters. This profile forwards iBeacons:
+
+```text
+configure terminal
+iot transportProfile ha-ble-ibeacon
+endpointType telemetry-websocket
+endpointURL ws://YOUR_HOME_ASSISTANT_IP:7443/aruba-ble-proxy
+endpointToken YOUR_TOKEN
+bleDataForwarding
+blePeriodicTelemetryDisable
+companyIdentifierFilter 004C02
+exit
+iot useTransportProfile ha-ble-ibeacon
+end
+commit apply
+```
+
 ## What to expect
 
 - Each AP appears as a Bluetooth scanner named `Aruba AP <MAC>` after its first telemetry message containing the AP MAC, even without matching BLE advertisements. On firmware sending periodic AP health messages, allow roughly two minutes after connection; timing depends on the AP.
@@ -78,7 +104,7 @@ Multiple APs can share a cluster WebSocket connection. Each retains its own scan
 
 ## Troubleshooting
 
-**AP connected, but no BLE devices?** Aruba filters determine which advertisements are forwarded. A connected scanner can legitimately have `events: 0`. Test with a matching advertiser, such as a BTHome device (`FCD2`); a phone beacon does not necessarily match the generated filters.
+**AP connected, but no BLE devices?** Aruba filters determine which advertisements are forwarded. A connected scanner can legitimately have `events: 0`. Test with a matching advertiser, such as a BTHome device (`FCD2`), or [add a filter for your device](#add-filters-for-your-devices). Phone beacons do not match the generated filters. On the AP, an empty `show ap debug ble-table all` does not mean the radio has stopped: the same filters decide which devices that table lists.
 
 **AP does not appear?** Check the endpoint address, port, path, token and firewall, then download integration diagnostics from **Settings → Devices & services → Aruba BLE Proxy**. Compare `receiver_connected_sources`, `receiver_binary_messages`, `registered_scanners`, `events` and `bluetooth_forwards`. An established WebSocket alone is not sufficient for first registration.
 
